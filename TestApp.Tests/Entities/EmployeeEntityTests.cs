@@ -119,5 +119,13 @@ namespace TestApp.Tests.Entities
             var emp = new EmployeeEntity();
             Assert.AreEqual("Error", emp.Error);
         }
+
+        [TestMethod]
+        public void EmployeeEntity_Validation_UnknownPropertyName_ReturnsEmpty()
+        {
+            var emp = new EmployeeEntity { FirstName = "Jane", LastName = "Doe" };
+            Assert.AreEqual(string.Empty, emp["NonExistentColumn"]);
+            Assert.AreEqual(string.Empty, emp[string.Empty]);
+        }
     }
 }
