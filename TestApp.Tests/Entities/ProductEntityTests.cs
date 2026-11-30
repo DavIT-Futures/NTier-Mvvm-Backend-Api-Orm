@@ -129,5 +129,15 @@ namespace TestApp.Tests.Entities
             var product = new ProductEntity();
             Assert.AreEqual("Error", product.Error);
         }
+
+        [TestMethod]
+        public void ProductEntity_Validation_ReleaseDateDefaultOrValid_ReturnsExpectedMessage()
+        {
+            var productDefault = new ProductEntity { ReleaseDate = default };
+            Assert.AreEqual("Release date must have a value", productDefault["ReleaseDate"]);
+
+            var productValid = new ProductEntity { ReleaseDate = new DateTime(2026, 5, 1) };
+            Assert.AreEqual(string.Empty, productValid["ReleaseDate"]);
+        }
     }
 }
