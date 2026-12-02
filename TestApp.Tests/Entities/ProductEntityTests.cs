@@ -139,5 +139,12 @@ namespace TestApp.Tests.Entities
             var productValid = new ProductEntity { ReleaseDate = new DateTime(2026, 5, 1) };
             Assert.AreEqual(string.Empty, productValid["ReleaseDate"]);
         }
+
+        [TestMethod]
+        public void ProductEntity_Validation_UnknownColumn_ReturnsEmpty()
+        {
+            var product = new ProductEntity();
+            Assert.AreEqual(string.Empty, product["NonExistentColumn"]);
+        }
     }
 }
