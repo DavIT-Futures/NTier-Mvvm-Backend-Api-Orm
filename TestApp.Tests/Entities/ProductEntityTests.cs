@@ -146,5 +146,15 @@ namespace TestApp.Tests.Entities
             var product = new ProductEntity();
             Assert.AreEqual(string.Empty, product["NonExistentColumn"]);
         }
+
+        [TestMethod]
+        public void ProductEntity_Validation_ProductTypeCaseSensitiveAndEmpty_ReturnsEmpty()
+        {
+            var productEmpty = new ProductEntity { ProductType = string.Empty };
+            Assert.AreEqual(string.Empty, productEmpty["ProductType"]);
+
+            var productUpperOnly = new ProductEntity { ProductType = "AUDIO" };
+            Assert.AreEqual(string.Empty, productUpperOnly["ProductType"]);
+        }
     }
 }
